@@ -1,0 +1,2 @@
+# TermoSync
+Applicación de TermoSync
