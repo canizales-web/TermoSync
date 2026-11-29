@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>TermoSync</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text-main: #1a202c;
+      --text-muted: #64748b;
+      --blue: #2b7de9;
+      --blue-dark: #1d5bbf;
+      --blue-soft: #e8f1fd;
+      --orange: #f96b1c;
+      --orange-grad: linear-gradient(135deg, #ff7e29 0%, #f45b0c 100%);
+      --green: #16a34a;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Header & Logo */
+    .top-header {
+      background: var(--card);
+      padding: 14px 20px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+
+    .brand-title span {
+      color: var(--blue);
+    }
+
+    .brand-slogan {
+      font-size: 0.72rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      padding: 18px 20px 95px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Screen 1: Inicio */
+    .greeting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .greeting-row h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .greeting-row p {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .conn-status {
+      text-align: right;
+    }
+
+    .conn-icons {
+      color: var(--blue-dark);
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .dot-green {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .hero-control {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 8px 0 22px;
+    }
+
+    .ready-bubble {
+      background: var(--card);
+      padding: 16px 26px 26px;
+      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.04);
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--blue-dark);
+      margin-bottom: -14px;
+      z-index: 1;
+    }
+
+    .btn-defrost-hero {
+      width: 100%;
+      max-width: 310px;
+      background: var(--orange-grad);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 18px 24px;
+      box-shadow: 0 10px 22px rgba(249, 107, 28, 0.35);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-defrost-hero:active {
+      transform: scale(0.97);
+    }
+
+    .btn-defrost-hero span {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .link-action {
+      background: none;
+      border: none;
+      color: var(--blue-dark);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .recent-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .recent-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .food-emoji {
+      font-size: 1.7rem;
+      width: 42px;
+      height: 42px;
+      background: var(--bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .recent-info h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .recent-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge-done {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    /* Screen 2: Programar Descongelado */
+    .screen-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .step-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .food-option {
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .food-option.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .food-option .check-mark {
+      display: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--blue);
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .food-option.selected .check-mark {
+      display: flex;
+    }
+
+    .food-option .icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .food-option span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .weight-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-step {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(180deg, #4b96f3 0%, #2b7de9 100%);
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(43, 125, 233, 0.3);
+    }
+
+    .weight-display {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .weight-display small {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    .estimate-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .btn-primary-orange {
+      width: 100%;
+      background: var(--orange-grad);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 16px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(249, 107, 28, 0.3);
+      cursor: pointer;
+    }
+
+    .manual-link {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .manual-link button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      text-decoration: underline;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Screen 3: Progreso en tiempo real */
+    .live-container {
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+    }
+
+    .live-subtitle {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .live-food-icon {
+      font-size: 2.4rem;
+      margin-bottom: 6px;
+    }
+
+    .gauge-wrapper {
+      position: relative;
+      width: 230px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto;
+    }
+
+    .gauge-center {
+      position: absolute;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .timer-text {
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -1px;
+    }
+
+    .timer-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .temp-live {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .progress-bar-wrap {
+      width: 85%;
+      margin: 10px auto 6px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #dbeafe;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 65%;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--orange) 100%);
+      border-radius: 10px;
+      transition: width 0.5s linear;
+    }
+
+    .progress-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .live-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin: 16px 0;
+    }
+
+    .btn-pause {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 2px solid var(--orange);
+      border-radius: 50px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .live-footer-card {
+      width: 100%;
+      background: var(--blue-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    /* Screen 4: Historial (Consultas con íconos/texto, sin imágenes externas) */
+    .search-box {
+      width: 100%;
+      background: #e9eef5;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .summary-banner {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .history-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .history-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .history-details h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .history-details .meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 2px 0;
+    }
+
+    .history-details .status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .pill-time {
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .pill-blue { background: var(--blue); }
+    .pill-orange { background: var(--orange); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 0 12px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--blue);
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Simple Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Branding -->
+    <header class="top-header">
+      <div class="brand-row">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <path d="M16 3C16 3 7 12.2 7 19C7 23.97 11.03 28 16 28C20.97 28 25 23.97 25 19C25 12.2 16 3 16 3Z" fill="url(#logoGrad)"/>
+          <path d="M13 18C13 15.5 19 15.5 19 13C19 11.5 17 10.5 15 11.5M19 19C19 21.5 13 21.5 13 24C13 25.5 15 26.5 17 25.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="7" y1="16" x2="25" y2="16" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2b7de9"/>
+              <stop offset="1" stop-color="#f96b1c"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-title">Termo<span>Sync</span></div>
+      </div>
+      <div class="brand-slogan" id="header-slogan">La temperatura perfecta en el momento exacto.</div>
+    </header>
+
+    <div class="toast" id="toast">Mensaje</div>
+
+    <!-- PANTALLA 1: INICIO -->
+    <main id="view-inicio" class="view active">
+      <div class="greeting-row">
+        <div>
+          <h1>¡Hola!</h1>
+          <p>¿Qué vamos a<br>descongelar hoy?</p>
+        </div>
+        <div class="conn-status">
+          <div class="conn-icons">📶 ᛒ</div>
+          <div class="status-badge"><span class="dot-green"></span> Conectado y listo</div>
+        </div>
+      </div>
+
+      <div class="hero-control">
+        <div class="ready-bubble">Dispositivo<br>listo</div>
+        <button class="btn-defrost-hero" onclick="switchView('programar')">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+          </svg>
+          <span>DESCONGELAR</span>
+        </button>
+
+        <div class="quick-links">
+          <button class="link-action" onclick="switchView('programar')">Configuración rápida</button>
+          <button class="link-action" onclick="showToast('Sincronizado con panel físico de 7 botones')">Conexión Manual</button>
+        </div>
+      </div>
+
+      <h3 class="section-title">Usos recientes</h3>
+      <div class="recent-list">
+        <div class="recent-card" onclick="quickPreset('Carne de res', '🥩', 500, 12)">
+          <div class="recent-left">
+            <div class="food-emoji">🥩</div>
+            <div class="recent-info">
+              <h4>Carne de res (500g)</h4>
+              <p>12 min</p>
+            </div>
+          </div>
+          <span class="badge-done">Completado</span>
+        </div>
+
+        <div class="recent-card" onclick="quickPreset('Pechuga de pollo', '🍗', 400, 8)">
+          <div class="recent-left">
+            <div class="food-emoji">🍗</div>
+            <div class="recent-info">
+              <h4>Pechuga de pollo (400g)</h4>
+              <p>Ayer</p>
+            </div>
+          </div>
+          <span class="badge-done">Completado</span>
+        </div>
+
+        <div class="recent-card" onclick="quickPreset('Verduras mixtas', '🥦', 300, 10)">
+          <div class="recent-left">
+            <div class="food-emoji">🥦</div>
+            <div class="recent-info">
+              <h4>Verduras mixtas (300g)</h4>
+              <p>Hace 3 días</p>
+            </div>
+          </div>
+          <span class="badge-done">Completado</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- PANTALLA 2: PROGRAMAR DESCONGELADO -->
+    <section id="view-programar" class="view">
+      <h2 class="screen-heading">Programar Descongelado</h2>
+
+      <div class="step-label">1. Selecciona el alimento</div>
+      <div class="food-grid">
+        <div class="food-option selected" data-name="Carne de Res" data-emoji="🥩" data-factor="0.03" onclick="selectFood(this)">
+          <div class="check-mark">✓</div>
+          <span class="icon">🥩</span>
+          <span>Carne</span>
+        </div>
+        <div class="food-option" data-name="Pescado" data-emoji="🐟" data-factor="0.025" onclick="selectFood(this)">
+          <div class="check-mark">✓</div>
+          <span class="icon">🐟</span>
+          <span>Pescado</span>
+        </div>
+        <div class="food-option" data-name="Verduras" data-emoji="🥦" data-factor="0.02" onclick="selectFood(this)">
+          <div class="check-mark">✓</div>
+          <span class="icon">🥦</span>
+          <span>Verduras</span>
+        </div>
+      </div>
+
+      <div class="step-label">2. Peso del alimento</div>
+      <div class="weight-control">
+        <button class="btn-step" onclick="changeWeight(-50)">−</button>
+        <div class="weight-display"><span id="weight-val">500</span><small>g</small></div>
+        <button class="btn-step" onclick="changeWeight(50)">+</button>
+      </div>
+      <input type="range" id="weight-slider" min="100" max="2000" step="50" value="500" oninput="setWeight(this.value)" />
+
+      <div class="estimate-card">
+        <div>🕒 Tiempo estimado: <strong id="est-time">15 min</strong></div>
+        <div>🌡️ Temp. de seguridad: <strong>&lt;30°C</strong></div>
+      </div>
+
+      <button class="btn-primary-orange" onclick="startCycle()">▶ Iniciar Descongelado ▶</button>
+
+      <div class="manual-link">
+        <button onclick="showToast('Modo Manual activo: control desde panel físico')">Modo Manual / Emergencia</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: PROGRESO EN TIEMPO REAL -->
+    <section id="view-vivo" class="view live-container">
+      <div>
+        <div class="live-subtitle">Descongelando en tiempo real</div>
+        <div class="live-food-icon" id="live-emoji">🥩</div>
+      </div>
+
+      <div>
+        <div class="gauge-wrapper">
+          <svg width="220" height="200" viewBox="0 0 220 200">
+            <defs>
+              <linearGradient id="arcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#f96b1c"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#2b7de9"/>
+              </linearGradient>
+            </defs>
+            <path d="M 45 165 A 85 85 0 1 1 175 165" fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round"/>
+            <path id="gauge-arc" d="M 45 165 A 85 85 0 1 1 175 165" fill="none" stroke="url(#arcGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="390" stroke-dashoffset="0"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="timer-text" id="live-timer">15:00</div>
+            <div class="timer-sub">MINUTOS RESTANTES</div>
+          </div>
+        </div>
+        <div class="temp-live" id="live-temp">25°C</div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="live-bar"></div>
+        </div>
+        <div class="progress-label" id="live-status-text">Ciclo de descongelado inteligente en curso</div>
+      </div>
+
+      <div class="live-actions">
+        <button class="btn-pause" id="btn-pause" onclick="togglePause()">PAUSAR</button>
+        <button class="btn-cancel" onclick="cancelCycle()">CANCELAR</button>
+      </div>
+
+      <div class="live-footer-card">
+        <div><strong>Alimento:</strong> <span id="live-summary">Carne de Res (500g)</span></div>
+        <div style="margin-top:4px; color:#1d5bbf;">❄️ Modo Inteligente · Drenaje y filtro activos</div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: HISTORIAL / CONSULTAS (Íconos y texto sin imágenes externas) -->
+    <section id="view-historial" class="view">
+      <h2 class="screen-heading">Historial</h2>
+      <input type="text" class="search-box" id="history-search" placeholder="🔍 Buscar alimento..." oninput="filterHistory()" />
+
+      <div class="summary-banner" id="history-count">Este mes: 14 descongelamientos</div>
+
+      <div class="history-list" id="history-list">
+        <div class="history-card" data-title="carne de res">
+          <div class="history-left">
+            <div class="history-icon-box">🥩</div>
+            <div class="history-details">
+              <h4>Carne de res</h4>
+              <div class="meta">Hoy, 2:15 PM</div>
+              <div class="status">Peso: 500g &nbsp;✓ Completado</div>
+            </div>
+          </div>
+          <span class="pill-time pill-blue">12 min</span>
+        </div>
+
+        <div class="history-card" data-title="pechuga de pollo">
+          <div class="history-left">
+            <div class="history-icon-box">🍗</div>
+            <div class="history-details">
+              <h4>Pechuga de pollo</h4>
+              <div class="meta">Ayer, 12:10 PM</div>
+              <div class="status">Peso: 500g &nbsp;✓ Completado</div>
+            </div>
+          </div>
+          <span class="pill-time pill-orange">8 min</span>
+        </div>
+
+        <div class="history-card" data-title="filete de salmón pescado">
+          <div class="history-left">
+            <div class="history-icon-box">🐟</div>
+            <div class="history-details">
+              <h4>Filete de salmón</h4>
+              <div class="meta">Ayer, 12:10 PM</div>
+              <div class="status">Peso: 500g &nbsp;✓ Completado</div>
+            </div>
+          </div>
+          <span class="pill-time pill-orange">15 min</span>
+        </div>
+
+        <div class="history-card" data-title="verduras mixtas">
+          <div class="history-left">
+            <div class="history-icon-box">🥦</div>
+            <div class="history-details">
+              <h4>Verduras mixtas</h4>
+              <div class="meta">12 Oct, 6:40 PM</div>
+              <div class="status">Peso: 500g &nbsp;✓ Completado</div>
+            </div>
+          </div>
+          <span class="pill-time pill-orange">15 min</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-inicio" onclick="switchView('inicio')">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Inicio
+      </button>
+      <button class="nav-btn" id="nav-programar" onclick="switchView('programar')">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+        Descongelar
+      </button>
+      <button class="nav-btn" id="nav-vivo" onclick="switchView('vivo')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        En vivo
+      </button>
+      <button class="nav-btn" id="nav-historial" onclick="switchView('historial')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Historial
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    let selectedFood = { name: 'Carne de Res', emoji: '🥩', factor: 0.03 };
+    let currentWeight = 500;
+    let totalSeconds = 900;
+    let remainingSeconds = 900;
+    let timerInterval = null;
+    let isPaused = false;
+    let totalCyclesMonth = 14;
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      document.getElementById('view-' + viewName).classList.add('active');
+      document.getElementById('nav-' + viewName).classList.add('active');
+
+      const slogan = document.getElementById('header-slogan');
+      slogan.style.display = viewName === 'inicio' ? 'block' : 'none';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function selectFood(el) {
+      document.querySelectorAll('.food-option').forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedFood = {
+        name: el.dataset.name,
+        emoji: el.dataset.emoji,
+        factor: parseFloat(el.dataset.factor)
+      };
+      updateEstimate();
+    }
+
+    function changeWeight(delta) {
+      let next = currentWeight + delta;
+      if (next < 100) next = 100;
+      if (next > 2000) next = 2000;
+      setWeight(next);
+    }
+
+    function setWeight(val) {
+      currentWeight = parseInt(val, 10);
+      document.getElementById('weight-val').textContent = currentWeight;
+      document.getElementById('weight-slider').value = currentWeight;
+      updateEstimate();
+    }
+
+    function updateEstimate() {
+      const mins = Math.max(4, Math.round(currentWeight * selectedFood.factor));
+      document.getElementById('est-time').textContent = mins + ' min';
+      return mins;
+    }
+
+    function quickPreset(name, emoji, weight, mins) {
+      selectedFood = { name, emoji, factor: mins / weight };
+      currentWeight = weight;
+      document.getElementById('weight-val').textContent = weight;
+      document.getElementById('weight-slider').value = weight;
+      document.getElementById('est-time').textContent = mins + ' min';
+      switchView('programar');
+      showToast(`Cargado: ${name} (${weight}g)`);
+    }
+
+    function startCycle() {
+      const mins = updateEstimate();
+      totalSeconds = mins * 60;
+      remainingSeconds = totalSeconds;
+      isPaused = false;
+
+      document.getElementById('live-emoji').textContent = selectedFood.emoji;
+      document.getElementById('live-summary').textContent = `${selectedFood.name} (${currentWeight}g)`;
+      document.getElementById('btn-pause').textContent = 'PAUSAR';
+      document.getElementById('live-status-text').textContent = 'Ciclo de descongelado inteligente en curso';
+
+      updateLiveDisplay();
+      switchView('vivo');
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isPaused && remainingSeconds > 0) {
+          remainingSeconds--;
+          updateLiveDisplay();
+          if (remainingSeconds === 0) {
+            clearInterval(timerInterval);
+            completeCycle(mins);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateLiveDisplay() {
+      const m = Math.floor(remainingSeconds / 60);
+      const s = remainingSeconds % 60;
+      document.getElementById('live-timer').textContent =
+        String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+
+      const progress = 1 - (remainingSeconds / totalSeconds);
+      document.getElementById('live-bar').style.width = Math.max(8, Math.round(progress * 100)) + '%';
+
+      const arc = document.getElementById('gauge-arc');
+      arc.style.strokeDashoffset = Math.round(390 * progress);
+
+      const temp = Math.min(28, Math.round(4 + progress * 24));
+      document.getElementById('live-temp').textContent = temp + '°C';
+    }
+
+    function togglePause() {
+      if (!timerInterval) return;
+      isPaused = !isPaused;
+      document.getElementById('btn-pause').textContent = isPaused ? 'REANUDAR' : 'PAUSAR';
+      document.getElementById('live-status-text').textContent = isPaused
+        ? 'Ciclo en pausa (temperatura estable)'
+        : 'Ciclo de descongelado inteligente en curso';
+    }
+
+    function cancelCycle() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      showToast('Ciclo cancelado');
+      switchView('inicio');
+    }
+
+    function completeCycle(mins) {
+      totalCyclesMonth++;
+      document.getElementById('history-count').textContent = `Este mes: ${totalCyclesMonth} descongelamientos`;
+
+      const list = document.getElementById('history-list');
+      const card = document.createElement('div');
+      card.className = 'history-card';
+      card.dataset.title = selectedFood.name.toLowerCase();
+      card.innerHTML = `
+        <div class="history-left">
+          <div class="history-icon-box">${selectedFood.emoji}</div>
+          <div class="history-details">
+            <h4>${selectedFood.name}</h4>
+            <div class="meta">Ahora mismo</div>
+            <div class="status">Peso: ${currentWeight}g &nbsp;✓ Completado</div>
+          </div>
+        </div>
+        <span class="pill-time pill-blue">${mins} min</span>
+      `;
+      list.prepend(card);
+      showToast('¡Descongelado completado!');
+    }
+
+    function filterHistory() {
+      const q = document.getElementById('history-search').value.toLowerCase().trim();
+      document.querySelectorAll('.history-card').forEach(card => {
+        const title = card.dataset.title || '';
+        card.style.display = title.includes(q) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
